@@ -19,14 +19,14 @@ public class ClientController : ControllerBase
         _repository = repository;
     }
 
-    [HttpGet]
+    [HttpGet("/list")]
     public async Task<IEnumerable<Client>> listClient()
     {
         var listClint = await _repository.ListClient();
         return listClint;
     }
 
-    [HttpGet("{idClient:int}")]
+    [HttpGet("/client/{idClient:int}")]
     public async Task<ActionResult<Client>> GetClient(int idClient)
     {
         var client = await _repository.GetClient(idClient);
