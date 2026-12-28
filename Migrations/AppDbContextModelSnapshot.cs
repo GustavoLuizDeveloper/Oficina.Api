@@ -15,7 +15,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261224122236_Inicial";
+    public override string LastMigrationId => "20261228205304_AddValidationsToClient";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -35,15 +35,21 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(id);
 
                 b.Property<string>("Email")
-                    .HasColumnType("text");
+                    .HasMaxLength(150)
+                    .HasColumnType("character varying(150)");
 
                 b.Property<string>("Nome")
                     .IsRequired()
-                    .HasColumnType("text");
+                    .HasMaxLength(100)
+                    .HasColumnType("character varying(100)");
 
                 b.Property<string>("Telefone")
                     .IsRequired()
-                    .HasColumnType("text");
+                    .HasMaxLength(20)
+                    .HasColumnType("character varying(20)");
+
+                b.Property<bool?>("isDelete")
+                    .HasColumnType("boolean");
 
                 b.HasKey("Id");
 

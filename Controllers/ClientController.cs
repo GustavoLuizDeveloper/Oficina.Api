@@ -20,10 +20,15 @@ public class ClientController : ControllerBase
     }
 
     [HttpGet("/list")]
-    public async Task<IEnumerable<Client>> listClient()
+    public async Task<ActionResult<PagedResult<Client>>> listClient([FromQuery] int page = 1,
+    [FromQuery] int pageSize = 10)
     {
-        var listClint = await _repository.ListClient();
-        return listClint;
+        if (page < 1) page = 1;
+        if (pageSize < 1) pageSize = 10;
+        if (pageSize > 50) pageSize = 50;
+
+        var result = await _repository.ListClient(page, pageSize);
+        return Ok(result);
     }
 
     [HttpGet("/client/{idClient:int}")]
@@ -47,5 +52,13 @@ public class ClientController : ControllerBase
         var CreateClient = await _repository.EditClient(Client, idClient);
         if (CreateClient == null) return NotFound();
         return CreateClient;
+    }
+
+    [HttpPut("/deleteClient/{idClient:int}")]
+    public async Task<ActionResult<Client>> DeleteClient(int idClient)
+    {
+        var DeleteClient = await _repository.DeleteClient(idClient);
+        if (DeleteClient == null) return NotFound();
+        return DeleteClient;
     }
 }
