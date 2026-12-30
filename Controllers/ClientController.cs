@@ -36,7 +36,7 @@ public class ClientController : ControllerBase
     {
         var client = await _repository.GetClient(idClient);
         if (client == null) return NotFound();
-        return client;
+        return Ok(client);
     }
 
     [HttpPost("/createClient")]

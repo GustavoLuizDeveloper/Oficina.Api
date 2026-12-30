@@ -18,5 +18,6 @@ public class Client
     [EmailAddress(ErrorMessage = "E-mail inválido.")]
     [MaxLength(150)]
     public string? Email { get; set; }
-    public bool? isDelete { get; set; } = false;
+    public List<Vehicle>? Vehicle {  get; set; }
+    public bool isDelete { get; set; } = false;
 }
