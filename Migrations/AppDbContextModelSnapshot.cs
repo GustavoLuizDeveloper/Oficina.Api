@@ -15,7 +15,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261228205304_AddValidationsToClient";
+    public override string LastMigrationId => "20261229135703_AddVehicle";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -48,12 +48,68 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     .HasMaxLength(20)
                     .HasColumnType("character varying(20)");
 
-                b.Property<bool?>("isDelete")
+                b.Property<bool>("isDelete")
                     .HasColumnType("boolean");
 
                 b.HasKey("Id");
 
                 b.ToTable("Clients");
+            });
+
+        modelBuilder.Entity("Oficina.Api.Models.Vehicle", b =>
+            {
+                b.Property<string>("Id")
+                    .HasColumnType("text");
+
+                b.Property<string>("Brand")
+                    .IsRequired()
+                    .HasMaxLength(50)
+                    .HasColumnType("character varying(50)");
+
+                b.Property<int>("ClientId")
+                    .HasColumnType("integer");
+
+                b.Property<bool>("IsDeleted")
+                    .HasColumnType("boolean");
+
+                b.Property<string>("Model")
+                    .IsRequired()
+                    .HasMaxLength(50)
+                    .HasColumnType("character varying(50)");
+
+                b.Property<string>("Plate")
+                    .IsRequired()
+                    .HasMaxLength(8)
+                    .HasColumnType("character varying(8)");
+
+                b.Property<string>("Year")
+                    .IsRequired()
+                    .HasColumnType("text");
+
+                b.HasKey("Id");
+
+                b.HasIndex("ClientId");
+
+                b.HasIndex("Plate")
+                    .IsUnique();
+
+                b.ToTable("Vehicle");
+            });
+
+        modelBuilder.Entity("Oficina.Api.Models.Vehicle", b =>
+            {
+                b.HasOne("Oficina.Api.Models.Client", "Client")
+                    .WithMany("Vehicle")
+                    .HasForeignKey("ClientId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.Navigation("Client");
+            });
+
+        modelBuilder.Entity("Oficina.Api.Models.Client", b =>
+            {
+                b.Navigation("Vehicle");
             });
 #pragma warning restore 612, 618
     }
